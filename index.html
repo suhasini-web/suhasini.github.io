@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhasini Arumugam — Senior Test Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B3A5C;
+    --navy-mid: #254d7a;
+    --teal: #2E8B8B;
+    --teal-light: #E3F4F4;
+    --teal-mid: #4AABAB;
+    --cream: #F8FAFB;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-muted: #718096;
+    --border: #e2e8f0;
+    --border-mid: #cbd5e0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ────────────────────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(27,58,92,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-mono {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .nav-name { font-size: 14px; font-weight: 500; color: #fff; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 13px; color: #9FC4C4;
+    text-decoration: none; transition: color .15s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: var(--teal); color: #fff;
+    padding: 6px 16px; border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: background .15s;
+  }
+  .nav-cta:hover { background: var(--teal-mid); }
+
+  /* ── HERO ───────────────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(46,139,139,0.10);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(46,139,139,0.07);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .hero-mono {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-size: 26px; font-weight: 700; color: #fff;
+    margin: 0 auto 1.5rem;
+    border: 3px solid rgba(255,255,255,0.15);
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-title {
+    font-size: 15px;
+    color: var(--teal-mid);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .hero-bio {
+    font-size: 16px;
+    color: #B8CEDE;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+  }
+  .stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 10px;
+  }
+  .stat-n {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: #4AC9C9;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-l { font-size: 11px; color: #7AA8C4; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: #fff;
+    padding: 12px 28px; border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: background .15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--teal-mid); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    padding: 12px 28px; border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color .15s, background .15s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  /* ── SECTIONS ───────────────────────────────────────────── */
+  section { padding: 4rem 2rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600;
+    color: var(--teal); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .section-heading {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700; color: var(--navy);
+    margin-bottom: 0.5rem; line-height: 1.2;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--text-mid);
+    margin-bottom: 2.5rem; max-width: 560px;
+  }
+
+  /* ── CASE STUDIES ───────────────────────────────────────── */
+  #work { background: var(--white); }
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+  }
+  .case-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--teal);
+    border-radius: 14px 14px 0 0;
+  }
+  .case-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .case-meta {
+    display: flex; align-items: center;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .case-org-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%; background: var(--teal); flex-shrink: 0;
+  }
+  .case-org { font-size: 12px; color: var(--text-muted); }
+  .case-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--navy); margin-bottom: 10px; line-height: 1.35;
+  }
+  .case-desc {
+    font-size: 14px; color: var(--text-mid);
+    line-height: 1.6; margin-bottom: 14px;
+  }
+  .case-win {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 13px; color: #0F5E5E;
+    margin-bottom: 14px; line-height: 1.4;
+  }
+  .case-win::before { content: '★  '; font-size: 11px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tag-teal { background: var(--teal-light); color: #0F6E6E; }
+  .tag-gray { background: #EDF2F7; color: var(--text-mid); border: 1px solid var(--border); }
+
+  /* ── SKILLS ─────────────────────────────────────────────── */
+  #skills { background: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: border-color .2s;
+  }
+  .skill-card:hover { border-color: var(--teal); }
+  .skill-icon {
+    width: 38px; height: 38px;
+    border-radius: 8px; background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    color: var(--teal); font-size: 18px;
+  }
+  .skill-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--navy); margin-bottom: 4px;
+  }
+  .skill-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── EXPERIENCE TIMELINE ────────────────────────────────── */
+  #experience { background: var(--white); }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 8px; top: 8px; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item { position: relative; margin-bottom: 2rem; }
+  .timeline-dot {
+    position: absolute; left: -28px; top: 5px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--teal); border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--teal);
+  }
+  .timeline-header {
+    display: flex; flex-wrap: wrap;
+    align-items: baseline; gap: 8px;
+    margin-bottom: 4px;
+  }
+  .timeline-role {
+    font-family: 'Sora', sans-serif;
+    font-size: 15px; font-weight: 600; color: var(--navy);
+  }
+  .timeline-dates {
+    font-size: 12px; color: var(--text-muted);
+    margin-left: auto;
+  }
+  .timeline-company {
+    font-size: 13px; font-weight: 500; color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .timeline-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+  /* ── TOOLS ──────────────────────────────────────────────── */
+  #tools { background: var(--navy); padding: 3rem 2rem; }
+  #tools .section-heading { color: #fff; }
+  #tools .section-eyebrow { color: var(--teal-mid); }
+  #tools .section-sub { color: #9FC4C4; }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  .tool-group { }
+  .tool-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--teal-mid); margin-bottom: 8px;
+  }
+  .tool-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tool-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #C5D8E8; font-size: 12px;
+    padding: 4px 10px; border-radius: 20px;
+  }
+
+  /* ── CONTACT ────────────────────────────────────────────── */
+  #contact { background: var(--cream); }
+  .contact-card {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .contact-card h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: #fff; margin-bottom: 0.75rem;
+  }
+  .contact-card p {
+    font-size: 15px; color: #9FC4C4;
+    margin-bottom: 2rem; line-height: 1.6;
+  }
+  .contact-details {
+    display: flex; justify-content: center;
+    flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; color: #C5D8E8;
+  }
+  .contact-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(46,139,139,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--teal-mid);
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  footer {
+    background: #111827;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 12px; color: #4a5568;
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .case-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+
+  /* ── SCROLL FADE-IN ─────────────────────────────────────── */
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-mono">SA</div>
+    <span class="nav-name">Suhasini Arumugam</span>
+  </a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:yogasheyna@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-mono">SA</div>
+    <h1>Suhasini Arumugam</h1>
+    <div class="hero-title">Senior Test Manager &nbsp;·&nbsp; Portfolio Test Manager &nbsp;·&nbsp; Melbourne, VIC</div>
+    <p class="hero-bio">
+      I help organisations ship quality software faster — through Shift Left testing, modern automation, and high-performing QA teams. 16+ years across Superannuation, Retail, E-commerce, Government, and Healthcare.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">16+</div><div class="stat-l">Years in IT</div></div>
+      <div class="stat"><div class="stat-n">11+</div><div class="stat-l">Test management</div></div>
+      <div class="stat"><div class="stat-n">35+</div><div class="stat-l">Engineers led</div></div>
+      <div class="stat"><div class="stat-n">CEO</div><div class="stat-l">Award winner</div></div>
+    </div>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View my work</a>
+      <a href="mailto:yogasheyna@gmail.com" class="btn-outline">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="container">
+    <div class="section-eyebrow fade-in">Featured work</div>
+    <h2 class="section-heading fade-in">Case studies</h2>
+    <p class="section-sub fade-in">Real programmes, real outcomes — delivered at some of Australia's most complex organisations.</p>
+
+    <div class="case-grid">
+      <div class="case-card fade-in">
+        <div class="case-meta">
+          <span class="case-org-dot"></span>
+          <span class="case-org">UniSuper &nbsp;·&nbsp; Jan 2024 – Present</span>
+        </div>
+        <h3>Shift Left and Playwright adoption across Enterprise Testing</h3>
+        <p class="case-desc">Redesigned the testing approach for a $120B super fund — moving quality earlier in the SDLC and replacing legacy tooling with Playwright. Led framework design, team onboarding, CI/CD integration, and cultural change from reactive testing to proactive quality engineering.</p>
+        <div class="case-win">CEO Award (team) and U Rock individual award — Employer Hub programme</div>
+        <div class="tags">
+          <span class="tag tag-teal">Playwright</span>
+          <span class="tag tag-teal">Shift Left</span>
+          <span class="tag tag-gray">Azure DevOps</span>
+          <span class="tag tag-gray">JIRA · X-Ray</span>
+          <span class="tag tag-gray">Superannuation</span>
+        </div>
+      </div>
+
+      <div class="case-card fade-in">
+        <div class="case-meta">
+          <span class="case-org-dot"></span>
+          <span class="case-org">Coles Group (via Accenture) &nbsp;·&nbsp; 2022–2024</span>
+        </div>
+        <h3>94% efficiency gain in test data management at scale</h3>
+        <p class="case-desc">Led 35+ QA engineers across Supply Chain, E-commerce (B2B/B2C), and Master Data Management. Deployed TOSCA and Selenium C# automation tooling that transformed test data generation, and integrated QA into CI/CD pipelines via Azure DevOps and ARGO CD.</p>
+        <div class="case-win">Best Project Quality Team award — SME-acclaimed delivery</div>
+        <div class="tags">
+          <span class="tag tag-teal">TOSCA</span>
+          <span class="tag tag-teal">Selenium C#</span>
+          <span class="tag tag-gray">CI/CD</span>
+          <span class="tag tag-gray">ARGO CD</span>
+          <span class="tag tag-gray">Retail · E-commerce</span>
+        </div>
+      </div>
+
+      <div class="case-card fade-in">
+        <div class="case-meta">
+          <span class="case-org-dot"></span>
+          <span class="case-org">Victorian Electoral Commission &nbsp;·&nbsp; 2019–2022</span>
+        </div>
+        <h3>End-to-end test governance for State and Municipal Elections</h3>
+        <p class="case-desc">Built and ran the programme test strategy for Victoria's election management systems — managing UAT planning, defect triage, steering committee reporting, and cross-platform SIT. A team training initiative drove a 20% increase in productivity.</p>
+        <div class="case-win">20% team productivity improvement through structured training programme</div>
+        <div class="tags">
+          <span class="tag tag-gray">Government</span>
+          <span class="tag tag-gray">UAT governance</span>
+          <span class="tag tag-gray">Risk management</span>
+          <span class="tag tag-gray">Elections</span>
+        </div>
+      </div>
+
+      <div class="case-card fade-in">
+        <div class="case-meta">
+          <span class="case-org-dot"></span>
+          <span class="case-org">Crown Casino &nbsp;·&nbsp; 2018–2019</span>
+        </div>
+        <h3>Automation framework for mobile, API, and card payments</h3>
+        <p class="case-desc">Designed and led the Selenium/C# automation framework across Crown Resorts Mobile App and Crown Program Play. Covered API testing, card and payment integration, and managed defect triage via JIRA across the full test lifecycle.</p>
+        <div class="tags">
+          <span class="tag tag-teal">Selenium C#</span>
+          <span class="tag tag-gray">Mobile testing</span>
+          <span class="tag tag-gray">API testing</span>
+          <span class="tag tag-gray">Payments · CRM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-eyebrow fade-in">What I do</div>
+    <h2 class="section-heading fade-in">Core expertise</h2>
+    <p class="section-sub fade-in">The disciplines I bring to every programme — from strategy through to hands-on delivery.</p>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">&#8592;</div>
+        <div class="skill-title">Shift Left testing</div>
+        <div class="skill-desc">Embedding quality earlier — requirements reviews, automation pyramid (unit → integration → E2E), and defect prevention at source.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">&#60;/&#62;</div>
+        <div class="skill-title">Automation leadership</div>
+        <div class="skill-desc">Playwright, TOSCA, Selenium C# — framework design, CI/CD integration, team adoption, and standards governance.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">&#128101;</div>
+        <div class="skill-title">Team leadership</div>
+        <div class="skill-desc">Building and mentoring high-performing QA teams of 35+ engineers across onshore and offshore models.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">&#128202;</div>
+        <div class="skill-title">Portfolio governance</div>
+        <div class="skill-desc">Multi-workstream test strategy, quality metrics, defect trends, and steering committee reporting at programme level.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">&#128451;</div>
+        <div class="skill-title">ETL and data testing</div>
+        <div class="skill-desc">End-to-end data quality across migration, Oracle SQL, Snowflake — with deep experience in superannuation and MDM data.</div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">&#9654;</div>
+        <div class="skill-title">Agile and CI/CD delivery</div>
+        <div class="skill-desc">Quality integrated into every sprint via Azure DevOps, ARGO CD, and hybrid Agile/Waterfall programme models.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow fade-in">Where I have worked</div>
+    <h2 class="section-heading fade-in">Experience</h2>
+    <p class="section-sub fade-in">16+ years across Australia's leading organisations in super, retail, government, and healthcare.</p>
+
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Portfolio Test Manager</div>
+          <div class="timeline-dates">Jan 2024 – Present</div>
+        </div>
+        <div class="timeline-company">UniSuper (Contract)</div>
+        <div class="timeline-desc">Leading test strategy and quality engineering across the full Member Portfolio — MOL Essentials, Stargate JOIN, Employer Hub, and Sitecore SaaS Cloud Migration. Implemented Playwright and Shift Left across the Enterprise Testing Team. CEO Award + U Rock Award recipient.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Delivery Manager – Quality</div>
+          <div class="timeline-dates">Jan 2022 – Jan 2024</div>
+        </div>
+        <div class="timeline-company">Coles Group (via Accenture)</div>
+        <div class="timeline-desc">Led 35+ QA engineers across Coles Online, Supply Chain, and MDM. 94% efficiency gain in test data management. Shift Left implementation and CI/CD integration across multiple workstreams.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Program Test Manager</div>
+          <div class="timeline-dates">Nov 2019 – Jan 2022</div>
+        </div>
+        <div class="timeline-company">Victorian Electoral Commission</div>
+        <div class="timeline-desc">Programme test strategy and UAT governance across Victoria's State and Municipal Election management systems. 20% productivity improvement through team training initiative.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Program Test Manager</div>
+          <div class="timeline-dates">Apr 2019 – Oct 2019</div>
+        </div>
+        <div class="timeline-company">Motorola Solutions (Contract)</div>
+        <div class="timeline-desc">Managed parallel Agile projects for NHVR, VIC Roads, and DTMR. SIT plans, quarterly roadmaps, and pre-production certification.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Automation Lead / Test Lead</div>
+          <div class="timeline-dates">Jun 2018 – Apr 2019</div>
+        </div>
+        <div class="timeline-company">Crown Casino</div>
+        <div class="timeline-desc">Selenium/C# automation framework design and leadership. Mobile app, API, card, and payment testing across Crown Resorts and Crown Program Play.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">QA Lead</div>
+          <div class="timeline-dates">Apr 2017 – May 2018</div>
+        </div>
+        <div class="timeline-company">FastTrack 360</div>
+        <div class="timeline-desc">Test strategy and execution for HR, Payroll, and Superannuation modules using SAP and Oracle HCM.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Test Manager / Test Analyst / Test Lead</div>
+          <div class="timeline-dates">2009 – 2017</div>
+        </div>
+        <div class="timeline-company">Power Health Solutions · CASA · Australian Tax Office</div>
+        <div class="timeline-desc">7+ years progressing from Test Analyst through to Test Manager across healthcare, civil aviation, and government sectors. University of South Australia — Master of Professional Computing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="section-eyebrow fade-in">Tech stack</div>
+    <h2 class="section-heading fade-in">Tools and technologies</h2>
+    <p class="section-sub fade-in">The tools I use to deliver quality at every layer of the stack.</p>
+    <div class="tools-grid">
+      <div class="tool-group fade-in">
+        <div class="tool-label">Automation</div>
+        <div class="tool-items">
+          <span class="tool-pill">Playwright</span>
+          <span class="tool-pill">TOSCA</span>
+          <span class="tool-pill">Selenium C#</span>
+          <span class="tool-pill">TestCafe</span>
+          <span class="tool-pill">Appium</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <div class="tool-label">Test management</div>
+        <div class="tool-items">
+          <span class="tool-pill">Azure DevOps</span>
+          <span class="tool-pill">JIRA</span>
+          <span class="tool-pill">X-Ray</span>
+          <span class="tool-pill">Confluence</span>
+          <span class="tool-pill">ALM</span>
+          <span class="tool-pill">TestRail</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <div class="tool-label">CI/CD and DevOps</div>
+        <div class="tool-items">
+          <span class="tool-pill">ARGO CD</span>
+          <span class="tool-pill">ADF</span>
+          <span class="tool-pill">GitHub</span>
+          <span class="tool-pill">Control-M</span>
+        </div>
+      </div>
+      <div class="tool-group fade-in">
+        <div class="tool-label">Data and platforms</div>
+        <div class="tool-items">
+          <span class="tool-pill">Oracle SQL</span>
+          <span class="tool-pill">Snowflake</span>
+          <span class="tool-pill">MS SQL</span>
+          <span class="tool-pill">Salesforce</span>
+          <span class="tool-pill">MS Dynamics</span>
+          <span class="tool-pill">ServiceNow</span>
+          <span class="tool-pill">SAP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-card fade-in">
+      <h2>Let's work together</h2>
+      <p>Available now for Senior Test Manager, Portfolio Test Manager, and QA leadership roles across Melbourne and remote engagements.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">&#9993;</div>
+          yogasheyna@gmail.com
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128205;</div>
+          Melbourne, VIC
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128100;</div>
+          Australian Citizen
+        </div>
+      </div>
+      <a href="mailto:yogasheyna@gmail.com" class="btn-primary">Send me an email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Suhasini Arumugam &nbsp;·&nbsp; Melbourne, VIC &nbsp;·&nbsp; Australian Citizen
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
